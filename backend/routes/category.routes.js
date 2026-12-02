@@ -5,7 +5,7 @@ import { isAuthenticated } from "../middleware/auth.middleware.js";
 
 const categoryRouter = express.Router();
 
-categoryRouter.post("/",isAuthenticated,isAdmin, addCategoryController);
-categoryRouter.get("/",isAuthenticated, getCategoryController);
+categoryRouter.post("/", isAuthenticated, isAdmin, addCategoryController);
+categoryRouter.get("/", getCategoryController);
 
 export default categoryRouter;

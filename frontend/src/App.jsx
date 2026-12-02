@@ -14,11 +14,16 @@ import UpdateBlogPage from "./pages/UpdateBlogPage";
 import ProfilePage from "./pages/ProfilePage";
 
 function App() {
-  const { profile, authUser } = useAuthStore();
+  const { profile, authUser, isProfileLoading } = useAuthStore();
 
   useEffect(() => {
     profile();
   }, [profile]);
+
+  const ProtectedRoute = ({ children }) => {
+    if (isProfileLoading) return null;
+    return authUser ? children : <Navigate to="/auth/login" />;
+  };
 
   return (
     <>
@@ -53,20 +58,29 @@ function App() {
       />
       <Routes>
         <Route path="/" element={<Layout />}>
-          <Route
-            path="/"
-            element={authUser ? <HomePage /> : <Navigate to={"/auth/login"} />}
-          />
+          <Route path="/" element={<HomePage />} />
 
           <Route path="/posts/:id" element={<BlogDetailPage />} />
 
-          <Route path="/posts/pending-blogs" element={<ReviewPage />} />
+          <Route
+            path="/posts/pending-blogs"
+            element={<ProtectedRoute><ReviewPage /></ProtectedRoute>}
+          />
 
-          <Route path="/posts/create-blog" element={<CreateBlogPage />} />
+          <Route
+            path="/posts/create-blog"
+            element={<ProtectedRoute><CreateBlogPage /></ProtectedRoute>}
+          />
 
-          <Route path="/posts/update/:id" element={<UpdateBlogPage />} />
+          <Route
+            path="/posts/update/:id"
+            element={<ProtectedRoute><UpdateBlogPage /></ProtectedRoute>}
+          />
 
-          <Route path="/auth/profile" element={<ProfilePage />} />
+          <Route
+            path="/auth/profile"
+            element={<ProtectedRoute><ProfilePage /></ProtectedRoute>}
+          />
 
         </Route>
         <Route

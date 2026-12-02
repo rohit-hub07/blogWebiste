@@ -46,7 +46,7 @@ const BlogInfo = () => {
 
   useEffect(() => {
     getPostById(id);
-    window.scrollTo({ top: 0, behavior: "smooth" });
+    window.scrollTo({ top: 0, behavior: "auto" });
   }, [id, getPostById]);
 
   if (isPostLoading || !post) {
@@ -227,7 +227,13 @@ const BlogInfo = () => {
         </div>
 
         <button
-          onClick={() => setIsModalOpen(true)}
+          onClick={() => {
+            if (!authUser) {
+              navigate("/auth/login");
+              return;
+            }
+            setIsModalOpen(true);
+          }}
           className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-xs font-bold shadow-md shadow-brand-500/25 hover:shadow-brand-500/35 transition-all"
         >
           <MessageSquarePlus className="w-4 h-4" />

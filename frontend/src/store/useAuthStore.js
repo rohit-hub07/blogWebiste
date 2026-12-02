@@ -8,7 +8,7 @@ export const useAuthStore = create((set) => ({
   isSigningUp: false,
   isLogging: false,
   isLoggingOut: false,
-  isProfileLoading: false,
+  isProfileLoading: true,
   isLoggedIn: false,
   usePosts: [],
   userPosts: [],

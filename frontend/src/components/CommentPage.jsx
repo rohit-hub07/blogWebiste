@@ -2,7 +2,7 @@ import React, { useEffect, useState } from "react";
 import { Loader2, MessageSquare, Trash2, Send, CornerDownRight, User, AlertTriangle } from "lucide-react";
 import { useCommentStore } from "../store/useCommentStore";
 import { useAuthStore } from "../store/useAuthStore";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 
@@ -139,7 +139,7 @@ const CommentPage = () => {
         ) : (
           <div className="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 text-center mb-8">
             <p className="text-xs text-slate-600">
-              Please sign in to join the conversation and share comments.
+              <Link to="/auth/login" className="font-semibold text-brand-600 hover:text-brand-700">Sign in</Link> to join the conversation and share comments.
             </p>
           </div>
         )}

@@ -2,6 +2,7 @@ import React, { useEffect, useState, useMemo } from 'react';
 import { usePostStore } from '../store/usePostStore';
 import { useCategoryStore } from '../store/useCategoryStore';
 import { Link } from 'react-router-dom';
+import { useAuthStore } from '../store/useAuthStore';
 import { 
   Calendar, 
   User, 
@@ -29,6 +30,7 @@ export default function HomePage() {
   const searchQuery = usePostStore((state) => state.searchQuery);
   const setSearchQuery = usePostStore((state) => state.setSearchQuery);
   const { allCategories, getAllCategory } = useCategoryStore();
+  const { authUser } = useAuthStore();
 
   const [selectedCategory, setSelectedCategory] = useState("all");
 
@@ -101,7 +103,7 @@ export default function HomePage() {
           {/* CTAs */}
           <div className="flex flex-wrap items-center justify-center gap-3.5">
             <Link
-              to="/posts/create-blog"
+              to={authUser ? "/posts/create-blog" : "/auth/login"}
               className="inline-flex items-center gap-2.5 px-6 py-3 bg-brand-600 hover:bg-brand-700 text-white font-semibold rounded-xl shadow-lg shadow-brand-500/25 hover:shadow-brand-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200 text-sm"
             >
               <PenSquare className="w-4 h-4" />
@@ -226,7 +228,7 @@ export default function HomePage() {
               </button>
             ) : (
               <Link
-                to="/posts/create-blog"
+                to={authUser ? "/posts/create-blog" : "/auth/login"}
                 className="inline-flex items-center gap-2 px-5 py-2.5 bg-brand-600 hover:bg-brand-700 text-white text-xs font-semibold rounded-xl shadow-md transition-all"
               >
                 <PenSquare className="w-4 h-4" />

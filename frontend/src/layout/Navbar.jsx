@@ -52,11 +52,20 @@ const Navbar = () => {
   }, [authUser, getPendingPosts]);
 
   useEffect(() => {
+    let rafId = 0;
     const handleScroll = () => {
-      setScrolled(window.scrollY > 12);
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        setScrolled(window.scrollY > 12);
+        rafId = 0;
+      });
     };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    handleScroll();
+    window.addEventListener("scroll", handleScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", handleScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
   }, []);
 
   // Close popovers on click outside
@@ -88,13 +97,17 @@ const Navbar = () => {
 
   const navLinks = [
     { name: "Explore", path: "/", icon: BookOpen },
-    { 
-      name: "Review Queue", 
-      path: "/posts/pending-blogs", 
-      icon: Clock,
-      badge: pendingCount > 0 ? pendingCount : null,
-      badgeColor: isAdmin ? "bg-rose-500 text-white" : "bg-amber-100 text-amber-800"
-    },
+    ...(authUser
+      ? [
+          {
+            name: "Review Queue",
+            path: "/posts/pending-blogs",
+            icon: Clock,
+            badge: pendingCount > 0 ? pendingCount : null,
+            badgeColor: isAdmin ? "bg-rose-500 text-white" : "bg-amber-100 text-amber-800",
+          },
+        ]
+      : []),
   ];
 
   const isActive = (path) => {
@@ -197,7 +210,7 @@ const Navbar = () => {
             <div className="hidden md:flex items-center gap-3">
               {/* Write Story Button */}
               <Link
-                to="/posts/create-blog"
+                to={authUser ? "/posts/create-blog" : "/auth/login"}
                 className="inline-flex items-center gap-2 px-4 py-2 bg-gradient-to-r from-brand-600 to-indigo-600 hover:from-brand-700 hover:to-indigo-700 text-white rounded-xl text-sm font-semibold shadow-md shadow-brand-500/25 hover:shadow-brand-500/35 hover:-translate-y-0.5 active:translate-y-0 transition-all duration-200"
               >
                 <PenSquare className="w-4 h-4" />
@@ -205,6 +218,7 @@ const Navbar = () => {
               </Link>
 
               {/* Notification Popover */}
+              {authUser && (
               <div className="relative" ref={notifRef}>
                 <button
                   onClick={() => {
@@ -268,6 +282,7 @@ const Navbar = () => {
                   </div>
                 )}
               </div>
+              )}
 
               {/* Auth or Profile Avatar */}
               {!authUser ? (
@@ -435,7 +450,7 @@ const Navbar = () => {
               })}
 
               <Link
-                to="/posts/create-blog"
+                to={authUser ? "/posts/create-blog" : "/auth/login"}
                 onClick={() => setIsMenuOpen(false)}
                 className="flex items-center gap-3 px-3.5 py-2.5 rounded-xl text-sm font-semibold text-brand-600 bg-brand-50/50 hover:bg-brand-50"
               >
